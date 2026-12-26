@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Moon &amp; Buruj</title>
 <meta name="description" content="Moon phases, the 12 buruj, the sky over Malé, a Hijri calendar and tide strength. New days begin at Maghrib.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#0b2b33;--deep:#07212a;--mid:#17505a;--ink:#f6efdf;--soft:#b9d3d1;--hot:#ff8465;--moon:#f3e8cc}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y!important}input[type=range]{touch-action:pan-y!important}
+html{-webkit-text-size-adjust:100%}svg,summary,#tabs{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;line-height:1.1;margin:0}
 h2{font-size:28px;margin-bottom:6px}p{margin:0}
@@ -647,6 +648,9 @@ const compass=()=>{
   (async()=>{try{perms=await window.claude?.use?.('permissions')??null;if(!perms)return;st=await perms.state('motion');if(st&&typeof st==='object')st=st.state||'';if(st==='unavailable'||!window.DeviceOrientationEvent)return;$('cb').hidden=false;if(!on)say('Hold the phone flat, then start.')}catch(e){}})();
 };
 if(A)compass();
+// No zooming by pinch or double tap
+for(const x of ['gesturestart','gesturechange'])document.addEventListener(x,e=>e.preventDefault(),{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
 // Live updates: one shared document, pushed to the page whenever it changes.
 let got=false,failed=false;
 const lamp=()=>{const on=navigator.onLine!==false;$('lamp').className=on&&got?'on':'';$('us').textContent=!on?'Offline. The moon still works, and updates return when you reconnect.':got?'Connected. Updates arrive by themselves.':failed?'Updates are unavailable here. The moon still works.':'Connecting…'};
