@@ -36,11 +36,11 @@ header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.3
 #disc .o,#disc [open]>summary .c{display:none}#disc [open]>summary .o{display:inline}#disc details>div{padding-top:16px}.ex2 h3{font:600 22px/1.2 "Reem Kufi",sans-serif;margin:22px 0 6px}.ex2 h3:first-child{margin-top:0}.ex2 p+p{margin-top:12px}.ex2 svg{display:block;width:100%;max-width:340px;margin:14px auto}.ex2 ul{margin:0;padding-left:20px}.ex2 li{margin-top:10px;padding-left:2px}.ex2 [lang=ar]{font-size:20px;line-height:1.3}#sbm{margin:14px 0 4px;background:var(--hot);color:#2a0f08;font-weight:600;padding:8px 18px}#disc #hw2 summary{background:var(--moon)}
 #bq{margin-top:20px;padding-top:18px;border-top:1px solid var(--mid)}#bq h3{font:600 24px/1.2 "Reem Kufi",sans-serif;margin:0 0 8px}#bq>p+p,#bq ol+p,#bq blockquote+p{margin-top:16px}#bq ol{margin:8px 0 0;padding-left:22px}#bq li{margin-top:10px;padding-left:4px}
 #phase{font:600 36px/1.1 "Reem Kufi",sans-serif}
-#where{font-size:19px;margin-top:6px}#where b{color:var(--hot);font-weight:600}
-#bf{margin:12px 0 0}#bs{display:block;width:100%;border-radius:14px;background:#051a21}#bf figcaption{font-size:14px;line-height:1.45;margin-top:8px}#wst [lang=ar]{color:var(--hot);font-size:22px}#wst{font-size:17px;margin-top:6px}#wst b{font-weight:600}#wst.hit{outline:3px solid var(--hot);outline-offset:6px;border-radius:4px}#dl>:last-child:nth-child(odd){grid-column:1/-1}
+#where{font-size:19px;margin-top:6px}#where b,.rm-where b{color:var(--hot);font-weight:600}
+#bf{margin:12px 0 0}#bs{display:block;width:100%;border-radius:14px;background:#051a21}#bf figcaption{font-size:14px;line-height:1.45;margin-top:8px}#wst [lang=ar],.rm-wst [lang=ar]{color:var(--hot);font-size:22px}#wst{font-size:17px;margin-top:6px}#wst b{font-weight:600}#wst.hit{outline:3px solid var(--hot);outline-offset:6px;border-radius:4px}#dl>:last-child:nth-child(odd){grid-column:1/-1}
 #when{margin-top:8px}
 .ctl{display:grid;gap:10px;margin-top:16px}
-.row{display:flex;gap:8px}.row>*{flex:1}
+.row{display:flex;gap:8px}.row button{padding:0 6px;white-space:nowrap}.row>*{flex:1}
 #live{background:var(--hot);color:#2a0f08;font-weight:600}#live[aria-pressed=false]{background:var(--mid);color:var(--ink);font-weight:400}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);padding:0 14px;font-size:16px;-webkit-appearance:none;appearance:none}
@@ -151,7 +151,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 #path{background:var(--deep)}
 #path ol{list-style:none;margin:16px 0 0;padding:0}
 #path li{display:grid;grid-template-columns:94px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:11px 0;border-top:1px solid var(--mid)}
-#path .ar{font-size:26px;line-height:1.5}#where [lang=ar]{font-size:25px;font-weight:700}
+#path .ar{font-size:26px;line-height:1.5}#where [lang=ar],.rm-where [lang=ar]{font-size:25px;font-weight:700}
 #path small{font-size:14px;color:var(--soft);display:block}
 #path .t{text-align:right;font-size:15px}
 #path .now .ar{color:var(--hot)}
@@ -218,7 +218,7 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 <section class="band" id="stars" data-tab="stars" hidden><div class="in">
 <div><h2>Find directions by the stars</h2><p id="stn" class="soft" aria-live="polite"></p>
 <svg id="fv" viewBox="0 0 360 330" role="img" aria-label="The chosen stars above the horizon, with a dashed line to the direction they show"></svg>
-<h3 id="sh3"></h3><p id="sf"></p><ol id="so"></ol><p id="sx" class="soft"></p><button id="sgo"></button><div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div>
+<div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p><ol id="so"></ol><p id="sx" class="soft"></p><button id="sgo"></button>
 <button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div>
 <div><h2>Choose your stars</h2><p class="soft">Seven guides that work well from Maldives.</p><div id="sl"></div></div>
 <div><h2>The whole sky</h2><p class="soft" id="smt"></p><svg id="sm" viewBox="-200 -200 400 400" role="img" aria-label="Map of the guide stars over Malé"></svg>
@@ -453,7 +453,7 @@ const show=(n,top)=>{
   tab=['moon','sky','stars','calendar','tides'].includes(n)?n:'moon';
   for(const x of document.querySelectorAll('[data-tab]'))x.hidden=x.dataset.tab!==tab;
   for(const x of $('tabs').children)x.dataset.to===tab?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');
-  $(tab==='sky'?'slot-sky':tab==='stars'?'slot-stars':'slot-moon').append($('tc'));if(tab==='stars'&&A)guide();
+  $(tab==='sky'?'slot-sky':tab==='stars'?'slot-stars':'slot-moon').append($('tc'));if(tab==='stars'&&A)guide();if(A)room();
   if(tab==='sky'&&A)eclipses();
   try{sessionStorage.setItem('moon-tab',tab)}catch(e){}
   if(top)scrollTo(0,0);
@@ -634,6 +634,21 @@ function draw(full=true){
   $('ao').textContent=adj?(adj>0?'+':'−')+Math.abs(adj)+(Math.abs(adj)>1?' nights':' night'):'None';
   if(full){lists(l);months();tides();dates()}
 }
+// Keep room for the longest wording, so the buttons below never move while tapping
+const room=()=>{
+  const fit=(id,L)=>{const x=$(id),w=x.getBoundingClientRect().width;if(!w)return;const c=x.cloneNode(false);c.removeAttribute('id');const cs=getComputedStyle(x);c.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;margin:0;min-height:0;width:${w}px;font:${cs.font};line-height:${parseFloat(cs.lineHeight)/parseFloat(cs.fontSize)}`;c.className='rm-'+id;x.parentNode.append(c);let h=0;for(const q of L){c.innerHTML=q;h=Math.max(h,c.getBoundingClientRect().height)}c.remove();x.style.minHeight=Math.ceil(h)+'px'};
+  fit('phase',['Waxing crescent','Waning crescent','Waxing gibbous','Waning gibbous','First quarter','Last quarter']);
+  fit('where',B.map(b=>`In <b><span lang="ar">${b[0]}</span> ${b[1]}</b>, ${b[2]}`));
+  fit('wst',Object.values(ZN).filter(n=>n[1]).map(n=>`Stars behind the moon: <span lang="ar">${n[1]}</span> <b>${n[0]}</b>, ${n[2]}`));
+  fit('when',['Now, Wed, 30 Dec 2026, 10:00 pm']);
+  fit('sw',['Almost straight overhead, 88° up, slightly to the north-west.','Partway up in the north-west, 44° above the horizon.','Not in the sky. It rises at 10:00 pm in the north-east.']);
+  fit('sh',['A fist held at arm’s length covers about 10° of sky, so look 7 fists up from the horizon. It is still climbing.','The dotted line shows the path it will take.']);
+  fit('stn',['Orange dashes show where to look. A fist at arm’s length covers about 10° of sky.','It is light outside now, so stars cannot be seen yet. The picture shows 10:00 pm.']);
+};
+// If anything above a button still changes height, scroll by the same amount so the button stays under the finger
+let held=null;
+addEventListener('click',e=>{const b=e.target.closest?.('#tc button,#stars .row button,#sgo,.vt,#mp,#mn,#am,#ap');held=b&&{b,y:b.getBoundingClientRect().top}},true);
+addEventListener('click',()=>{if(!held)return;const {b,y}=held;held=null;const r=b.getBoundingClientRect();if(r.height&&Math.abs(r.top-y)>.5)scrollBy({top:r.top-y,behavior:'instant'})});
 const stop=()=>{clearInterval(timer);timer=0;$('play').textContent='Play the month'};
 const go=t=>{if(!isFinite(t))return;stop();live=false;T=t;draw()};
 const setAdj=n=>{adj=Math.max(-2,Math.min(2,n));try{localStorage.setItem('moon-hijri-adj',adj)}catch(e){}draw()};
@@ -642,6 +657,7 @@ function start(d){
   if(d&&isFinite(d.T)&&d.live===false){T=d.T;live=false}
   let tb=d?.tab;try{tb??=sessionStorage.getItem('moon-tab')}catch(e){}
   draw();show(tb);
+  document.fonts?.ready.then(room);addEventListener('resize',room);
   $('prev').onclick=()=>go(T-D);$('next').onclick=()=>go(T+D);
   $('live').onclick=()=>{stop();live=true;T=Date.now();draw()};
   $('scrub').oninput=e=>{stop();live=false;T=Date.now()+e.target.value*D;draw(false)};
