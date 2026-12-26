@@ -33,7 +33,7 @@ header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.3
 #disc summary{min-height:48px;margin-top:12px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;background:var(--hot);color:#2a0f08;border-radius:24px;font-size:16px;font-weight:600}
 #disc summary::-webkit-details-marker{display:none}#disc summary:active{opacity:.8}
 #disc summary::after{content:"";width:10px;height:10px;border:solid #2a0f08;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}#disc [open]>summary::after{transform:translateY(3px) rotate(225deg)}
-#disc .o,#disc [open]>summary .c{display:none}#disc [open]>summary .o{display:inline}#disc details>div{padding-top:16px}.ex2 h3{font:600 22px/1.2 "Reem Kufi",sans-serif;margin:22px 0 6px}.ex2 h3:first-child{margin-top:0}.ex2 p+p{margin-top:12px}.ex2 svg{display:block;width:100%;max-width:340px;margin:14px auto}.ex2 ul{margin:0;padding-left:20px}.ex2 li{margin-top:10px;padding-left:2px}.ex2 [lang=ar]{font-size:20px;line-height:1.3}#disc #hw2 summary{background:var(--moon)}
+#disc .o,#disc [open]>summary .c{display:none}#disc [open]>summary .o{display:inline}#disc details>div{padding-top:16px}.ex2 h3{font:600 22px/1.2 "Reem Kufi",sans-serif;margin:22px 0 6px}.ex2 h3:first-child{margin-top:0}.ex2 p+p{margin-top:12px}.ex2 svg{display:block;width:100%;max-width:340px;margin:14px auto}.ex2 ul{margin:0;padding-left:20px}.ex2 li{margin-top:10px;padding-left:2px}.ex2 [lang=ar]{font-size:20px;line-height:1.3}#sbm{margin:14px 0 4px;background:var(--hot);color:#2a0f08;font-weight:600;padding:8px 18px}#dl .hit{outline:3px solid var(--hot);outline-offset:8px;border-radius:4px}#disc #hw2 summary{background:var(--moon)}
 #bq{margin-top:20px;padding-top:18px;border-top:1px solid var(--mid)}#bq h3{font:600 24px/1.2 "Reem Kufi",sans-serif;margin:0 0 8px}#bq>p+p,#bq ol+p,#bq blockquote+p{margin-top:16px}#bq ol{margin:8px 0 0;padding-left:22px}#bq li{margin-top:10px;padding-left:4px}
 #phase{font:600 36px/1.1 "Reem Kufi",sans-serif}
 #where{font-size:19px;margin-top:6px}#where b{color:var(--hot);font-weight:600}
@@ -79,7 +79,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 <p>These patterns are called <b>constellations</b>. People joined bright stars into shapes, like joining dots, to remember the sky and find their way. The stars in a pattern only look close together from Earth. Most of them are very far apart, some much further away than others.</p>
 <p>A <b>star cluster</b> is different. Its stars really are close together in space. The best known is <span lang="ar">الثريا</span> al-Thurayya, the Pleiades, a small group you can see without a telescope.</p>
 <h3>Why the burj and the stars can differ</h3>
-<p>The Earth’s axis wobbles very slowly, like a spinning top. Because of this, the slices have moved away from the star patterns they were named after, by almost one whole burj in 2,000 years. So the moon can be in the al-Asad slice while the stars behind it belong to the crab. On this tab, “Stars behind it” tells you the real pattern.</p>
+<p>The Earth’s axis wobbles very slowly, like a spinning top. Because of this, the slices have moved away from the star patterns they were named after, by almost one whole burj in 2,000 years. So the moon can be in the al-Asad slice while the stars behind it belong to the crab. The app shows the real pattern too, further down this tab, under <b>“Stars behind the moon”</b>.</p><button id="sbm">Show me the stars behind the moon</button>
 <p>To find real star patterns in the sky, open the <b>Stars</b> tab.</p></div></details></aside>
 <div style="grid-area:p">
 <div id="phase">Loading the moon…</div>
@@ -232,7 +232,7 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 
 <style>#note p{max-width:66ch;margin-top:12px}</style>
 <section class="band" id="note" data-tab="moon" style="background:var(--deep)"><div class="in"><h2>Good to know</h2>
-<p><b>Burj and stars can differ.</b> The 12 buruj here are equal parts of the sky, 30° each, counted from the spring equinox. The real star patterns have drifted from them over the centuries, so "Stars behind it" often names a neighbouring constellation.</p>
+<p><b>Burj and stars can differ.</b> The 12 buruj here are equal parts of the sky, 30° each, counted from the spring equinox. The real star patterns have drifted from them over the centuries, so "Stars behind the moon" often names a neighbouring constellation.</p>
 <p><b>Near the equator the moon looks tilted.</b> The drawing has the lit side on the right or left. In places like the Maldives, a crescent often looks more like a bowl or a boat.</p>
 <p><b>The dates are calculated.</b> Follow your local moon-sighting announcement for worship.</p>
 </div></section>
@@ -605,7 +605,7 @@ function draw(full=true){
   $('scrub').value=(T-Date.now())/D;
   if(document.activeElement!==$('date'))$('date').value=iso(new Date(T));
   const nm=+A.SearchMoonPhase(0,new Date(T),-31).date;
-  $('dl').innerHTML=[['Lit by the sun',Math.round(A.Illumination('Moon',new Date(T)).phase_fraction*100)+'%'],['Age since new moon',((T-nm)/D).toFixed(1)+' days'],['Place in the burj',Math.floor(mod(l,30))+'° of 30°'],['Stars behind it',stars(T)]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+  $('dl').innerHTML=[['Lit by the sun',Math.round(A.Illumination('Moon',new Date(T)).phase_fraction*100)+'%'],['Age since new moon',((T-nm)/D).toFixed(1)+' days'],['Place in the burj',Math.floor(mod(l,30))+'° of 30°'],['Stars behind the moon',stars(T)]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
   $('ao').textContent=adj?(adj>0?'+':'−')+Math.abs(adj)+(Math.abs(adj)>1?' nights':' night'):'None';
   if(full){lists(l);months();tides();dates()}
 }
@@ -627,6 +627,7 @@ function start(d){
   $('grid').onclick=e=>{const g=e.target.closest('button');if(g)go(+g.dataset.t)};
   $('tl').onclick=$('cl').onclick=()=>$('live').onclick();
   $('tb').onclick=e=>{const g=e.target.closest('i');if(g)go(+g.dataset.t)};
+  $('sbm').onclick=()=>{const x=$('dl').lastElementChild;x.scrollIntoView({block:'center'});x.classList.add('hit');setTimeout(()=>$('dl').lastElementChild.classList.remove('hit'),4000)};
   $('sl').onclick=e=>{const g=e.target.closest('button');if(g){pick=g.dataset.k;guide();$('stars').scrollIntoView()}};
   $('sgo').onclick=()=>GV&&go(GV);$('scb').onclick=()=>$('cb').onclick();
   const hour=n=>{pick=GS;go((GV||T)+n*36e5)};$('hp').onclick=()=>hour(-1);$('hn').onclick=()=>hour(1);$('hw').onclick=()=>$('live').onclick();
