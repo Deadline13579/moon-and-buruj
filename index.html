@@ -201,7 +201,7 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 .fine{font-size:15px;margin-top:16px;max-width:66ch}
 </style>
 <section class="band" id="dates" data-tab="calendar" hidden><div class="in"><h2>Special months and days</h2>
-<p class="soft">Each one begins at Maghrib the evening before its daytime. Tap one for its meaning and hadith.</p><ol id="dl2"></ol>
+<p class="soft">The <b style="color:var(--hot);font-weight:600">orange number</b> is how many nights are left until it starts. Each one begins at Maghrib the evening before its daytime. Tap one for its meaning and hadith.</p><ol id="dl2"></ol>
 <p class="fine soft">These are calculated. Ramadan, the Eids and the days of Hajj depend on the official announcement.</p>
 <p class="fine soft">Hadith numbers follow the standard numbering, with Sahih Muslim by Abd al-Baqi’s numbers. Some apps and websites number them differently. The English gives the meaning and is not a word-for-word translation. For rulings, ask a scholar you trust.</p></div></section>
 <style>
@@ -420,7 +420,7 @@ function dates(){
   for(const e of EV)for(let y=0;y<3;y++){const i=at-at%12+y*12+e.k-1;if(i>479)break;const n=mstart(i)+e.d-1,len=e.n||mlen(i)-e.d+1;if(n+len>today){L.push({...e,n});break}}
   for(let i=at;i<at+3&&i<480;i++){const k=i%12+1;if(k===9)continue;const x=k===12?1:0,n=mstart(i)+12+x;if(n+3-x>today){L.push({...WHITE,nm:'White days of '+HM[k-1],n,t:WHITE.t+(x?' In Dhu al-Hijja the 13th is a day of Tashriq, so only the 14th and 15th are fasted.':'')});break}}
   L.sort((p,q)=>p.n-q.n);
-  $('dl2').innerHTML=L.map(e=>{const t=maghrib(e.n-1),q=hij(t+6e4),w=e.n-today;return `<li><details><summary><span><b>${e.nm}</b><small>${q.day} ${HM[q.month-1]} ${q.year}, ${w>0?'from':'since'} Maghrib on ${f(t,{...day,year:'numeric',timeZone:'Indian/Maldives'})}</small></span><span class="n">${w>0?`<strong>${w}</strong>${w===1?'night':'nights'}`:'<strong>Now</strong>'}</span></summary><div class="ex"><p>${e.t}</p>${e.h.map(quote).join('')}<button data-t="${t+108e5}">See it in the calendar</button></div></details></li>`}).join('');
+  $('dl2').innerHTML=L.map(e=>{const t=maghrib(e.n-1),q=hij(t+6e4),w=e.n-today;return `<li><details><summary><span><b>${e.nm}</b><small>${q.day} ${HM[q.month-1]} ${q.year}, ${w>0?'from':'since'} Maghrib on ${f(t,{...day,year:'numeric',timeZone:'Indian/Maldives'})}</small></span><span class="n">${w>0?`Starts in<strong>${w}</strong>${w===1?'night':'nights'}`:'<strong>Now</strong>'}</span></summary><div class="ex"><p>${e.t}</p>${e.h.map(quote).join('')}<button data-t="${t+108e5}">See it in the calendar</button></div></details></li>`}).join('');
 }
 // Eclipses, worked out once when the Sky tab first opens
 let ecDone=false;
