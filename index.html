@@ -355,6 +355,8 @@ function tides(){
 // h = keys into HD, the most important first. HD = [Arabic text, meaning in English, narrator, collection and number]
 const HD={
 d3905:["مَنْ اقْتَبَسَ عِلْمًا مِنَ النُّجُومِ، اقْتَبَسَ شُعْبَةً مِنَ السِّحْرِ زَادَ مَا زَادَ","Whoever takes knowledge from the stars has taken a branch of sihr. The more he takes, the more he has.","Ibn Abbas","Sunan Abi Dawud 3905, graded hasan by al-Albani"],
+q936:["فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ","So do not wrong yourselves during them.","","Qur’an, al-Tawbah 9:36"],
+abbas:["لا تظلموا أنفسكم في كلهن ثم اختص من ذلك أربعة أشهر، فجعلهن حرمًا، وعظم حرماتهن، وجعل الذنب فيهن أعظم، والعمل الصالح بالأجر أعظم","Do not wrong yourselves in any of the months. Then He singled out four of them, made them sacred and made their sanctity great. He made sin in them greater, and good deeds and their reward greater.","","Saying of Ibn ‘Abbas</b>Shu‘ab al-Iman 3525, al-Bayhaqi<b>"],
 sacred:["السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، ثَلَاثٌ مُتَوَالِيَاتٌ: ذُو الْقِعْدَةِ، وَذُو الْحِجَّةِ، وَالْمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ","The year has twelve months and four are sacred. Three come together: Dhu al-Qa‘da, Dhu al-Hijja and Muharram. The fourth is Rajab, between Jumada and Sha‘ban.","Abu Bakra","Sunan Abi Dawud 1947, Sahih Muslim 1679"],
 m1157:["كَانَ رَسُولُ اللهِ ﷺ يَصُومُ حَتَّى نَقُولَ: لَا يُفْطِرُ، وَيُفْطِرُ حَتَّى نَقُولَ: لَا يَصُومُ","The Prophet ﷺ would fast until we said he would not stop, and stop until we said he would not fast. This was the answer given when someone asked about fasting in Rajab.","Ibn Abbas","Sahih Muslim 1157"],
 n2357:["ذَلِكَ شَهْرٌ يَغْفُلُ النَّاسُ عَنْهُ بَيْنَ رَجَبٍ وَرَمَضَانَ، وَهُوَ شَهْرٌ تُرْفَعُ فِيهِ الْأَعْمَالُ إِلَى رَبِّ الْعَالَمِينَ، فَأُحِبُّ أَنْ يُرْفَعَ عَمَلِي وَأَنَا صَائِمٌ","Sha‘ban is a month that people neglect, between Rajab and Ramadan. Deeds are raised in it to the Lord of the worlds, so I love to be fasting when mine are raised.","Usama ibn Zayd","Sunan al-Nasa’i 2357, graded hasan by al-Albani"],
@@ -396,7 +398,7 @@ m1162c:["ثَلَاثٌ مِنْ كُلِّ شَهْرٍ، وَرَمَضَان�
 b1044:["إِنَّ الشَّمْسَ وَالقَمَرَ آيَتَانِ مِنْ آيَاتِ اللَّهِ، لاَ يَخْسِفَانِ لِمَوْتِ أَحَدٍ وَلاَ لِحَيَاتِهِ، فَإِذَا رَأَيْتُمْ ذَلِكَ، فَادْعُوا اللَّهَ، وَكَبِّرُوا وَصَلُّوا وَتَصَدَّقُوا","The sun and moon are two of the signs of Allah. They are not eclipsed for anyone’s death or life. When you see that, call on Allah, say the takbir, pray and give charity.","Aisha","Sahih al-Bukhari 1044 (part)"],
 m914:["إِنَّ الشَّمْسَ وَالْقَمَرَ لَا يَخْسِفَانِ لِمَوْتِ أَحَدٍ، وَلَا لِحَيَاتِهِ، وَلَكِنَّهُمَا آيَةٌ مِنْ آيَاتِ اللهِ، فَإِذَا رَأَيْتُمُوهُمَا فَصَلُّوا","The sun and moon are not eclipsed for anyone’s death or life. They are a sign from the signs of Allah, so when you see it, pray.","Abdullah ibn Umar","Sahih Muslim 914"]};
 const EV=[
-{nm:'Rajab',k:7,d:1,n:0,t:'Rajab is one of the four sacred months, in which wrongdoing is more serious and good deeds are encouraged. Ibn Hajar wrote that no sound hadith sets apart a special fast or prayer for it.',h:['sacred','m1157','n2357']},
+{nm:'Rajab',k:7,d:1,n:0,t:'Rajab is one of the four sacred months, in which wrongdoing is more serious and good deeds are encouraged. Ibn Hajar wrote that no sound hadith sets apart a special fast or prayer for it.',h:['q936','abbas','sacred','m1157','n2357']},
 {nm:'Sha‘ban',k:8,d:1,n:0,t:'The month before Ramadan. Apart from Ramadan, the Prophet ﷺ fasted more in Sha‘ban than in any other month.',h:['b1970','n2357','b1950']},
 {nm:'Ramadan',k:9,d:1,n:0,t:'The month of obligatory fasting, from Fajr to Maghrib each day, and the month in which the Qur’an was sent down (al-Baqarah 185).',h:['b38','b37','b3277']},
 {nm:'Last ten nights of Ramadan',k:9,d:21,n:0,t:'The nights in which Laylat al-Qadr is sought. It is better than a thousand months (al-Qadr 3). The odd nights begin with the night of the 21st.',h:['b2017','b1901','b2024']},
@@ -410,7 +412,7 @@ const EV=[
 {nm:'Muharram and the Hijri new year',k:1,d:1,n:0,t:'The first month of the Hijri year and one of the four sacred months. It is an excellent month for voluntary fasting.',h:['m1163','sacred','b3934']},
 {nm:'Ashura',k:1,d:10,n:1,t:'The 10th of Muharram. Fasting it is recommended, and the 9th with it.',h:['m1162b','b2004','m1134']}];
 const WHITE={t:'The white days are the 13th, 14th and 15th of every Hijri month. They are named after their nights, which are bright because the moon is full or nearly full. Fasting them is recommended, not obligatory. Three days of fasting each month is like fasting all the time, because every good deed is rewarded ten times.',h:['t761','b1981','m1162c']};
-const quote=k=>{const h=HD[k];return `<blockquote><p lang="ar" dir="rtl">${h[0]}</p><p>${h[1]}</p><cite><b>${h[3]}</b>Narrated by ${h[2]}</cite></blockquote>`};
+const quote=k=>{const h=HD[k];return `<blockquote><p lang="ar" dir="rtl">${h[0]}</p><p>${h[1]}</p><cite><b>${h[3]}</b>${h[2]?'Narrated by '+h[2]:''}</cite></blockquote>`};
 let evKey='';
 function dates(){
   const now=Date.now(),h=hij(now);if(!h){$('dl2').innerHTML='';return}
